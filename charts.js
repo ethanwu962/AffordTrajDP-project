@@ -7,7 +7,7 @@ function drawPlot(target, dataset, taskIndex) {
   // All simulation task charts use the same 0–110% domain, including zero-variance tasks.
   const domain=!average&&dataset.rows[0].values[taskIndex].sd!==undefined?110:max;
   const mobile=window.innerWidth<=600;
-  const width=mobile?380:560,left=mobile?12:125,right=mobile?12:145,top=32,rowHeight=mobile?76:58,plotWidth=width-left-right,height=top+dataset.rows.length*rowHeight+42;
+  const width=mobile?380:560,left=mobile?12:125,right=mobile?12:145,top=24,rowHeight=mobile?52:38,plotWidth=width-left-right,height=top+dataset.rows.length*rowHeight+42;
   const x=v=>left+v/domain*plotWidth;
   const svg=svgNode('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':average?'Average success rate by method':dataset.tasks[taskIndex]+' success rate by method'});
   svg.append(svgNode('title',{},average?'Average success rate (%)':dataset.tasks[taskIndex]+' — success rate (%)'));
@@ -16,10 +16,10 @@ function drawPlot(target, dataset, taskIndex) {
   dataset.rows.forEach((row,i)=>{const y=top+i*rowHeight,entry=average?{value:row.average,label:row.average.toFixed(1)+'%'}:row.values[taskIndex];
     const group=svgNode('g',{'class':row.name==='AffordTrajDP'?'chart-row chart-ours':'chart-row'});
     group.append(svgNode('title',{},row.name+': '+entry.label));
-    group.append(svgNode('text',{x:mobile?left:left-12,y:mobile?y-3:y+20,'text-anchor':mobile?'start':'end','font-size':14,fill:'#203c50','font-weight':row.name==='AffordTrajDP'?700:500},row.name));
-    group.append(svgNode('rect',{x:left,y:y+(mobile?10:2),width:Math.max(0,x(entry.value)-left),height:27,rx:3,fill:methodColors[row.name]}));
-    if(entry.sd!==undefined&&entry.sd>0){const a=x(entry.value-entry.sd),b=x(entry.value+entry.sd);group.append(svgNode('path',{d:`M ${a} ${y+(mobile?23.5:15.5)} H ${b} M ${a} ${y+(mobile?17:9)} V ${y+(mobile?30:22)} M ${b} ${y+(mobile?17:9)} V ${y+(mobile?30:22)}`,fill:'none',stroke:'#203c50','stroke-width':1.6}));}
-    group.append(svgNode('text',{x:mobile?width-right:width-right+14,y:mobile?y-3:y+20,'text-anchor':mobile?'end':'start','font-size':14,fill:row.name==='AffordTrajDP'?'#076d72':'#425b6c','font-weight':row.name==='AffordTrajDP'?700:500},entry.label));
+    group.append(svgNode('text',{x:mobile?left:left-12,y:mobile?y-3:y+16,'text-anchor':mobile?'start':'end','font-size':14,fill:'#203c50','font-weight':row.name==='AffordTrajDP'?700:500},row.name));
+    group.append(svgNode('rect',{x:left,y:y+(mobile?10:2),width:Math.max(0,x(entry.value)-left),height:18,rx:3,fill:methodColors[row.name]}));
+    if(entry.sd!==undefined&&entry.sd>0){const a=x(entry.value-entry.sd),b=x(entry.value+entry.sd);group.append(svgNode('path',{d:`M ${a} ${y+(mobile?19:11)} H ${b} M ${a} ${y+(mobile?14:6)} V ${y+(mobile?24:16)} M ${b} ${y+(mobile?14:6)} V ${y+(mobile?24:16)}`,fill:'none',stroke:'#203c50','stroke-width':1.6}));}
+    group.append(svgNode('text',{x:mobile?width-right:width-right+14,y:mobile?y-3:y+16,'text-anchor':mobile?'end':'start','font-size':14,fill:row.name==='AffordTrajDP'?'#076d72':'#425b6c','font-weight':row.name==='AffordTrajDP'?700:500},entry.label));
     svg.append(group);
   });target.replaceChildren(svg);
 }
